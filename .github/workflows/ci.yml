@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+  checks: write
+
 jobs:
   shipment-service:
     name: Shipment Service
@@ -29,3 +33,11 @@ jobs:
 
       - name: Build and run tests
         run: mvn -B verify
+
+      - name: Publish test report
+        if: always()
+        uses: mikepenz/action-junit-report@v5
+        with:
+          report_paths: 'shipment-service/target/surefire-reports/TEST-*.xml'
+          include_passed: true
+          detailed_summary: true
