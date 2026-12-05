@@ -4,10 +4,14 @@ import com.lazar.courier.shipmentservice.security.AuthenticatedUser;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDate;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/shipments")
@@ -27,5 +31,15 @@ public class ShipmentController {
     public ShipmentResponse create(@AuthenticationPrincipal AuthenticatedUser currentUser,
                                    @Valid @RequestBody CreateShipmentRequest request) {
         return shipmentService.create(currentUser.userId(), request);
+    }
+
+    @Operation(summary = "List your shipments, newest first, optionally filtered by creation date")
+    @GetMapping
+    @PreAuthorize("hasRole('SENDER')")
+    public List<ShipmentSummaryResponse> mySenderShipments(
+            @AuthenticationPrincipal AuthenticatedUser currentUser,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
+        return shipmentService.findSenderShipments(currentUser.userId(), from, to);
     }
 }

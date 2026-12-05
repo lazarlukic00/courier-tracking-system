@@ -1,10 +1,20 @@
 package com.lazar.courier.shipmentservice.shipment;
 
+import com.lazar.courier.shipmentservice.common.BadRequestException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.List;
+
 @Service
 public class ShipmentService {
+
+    private static final ZoneId APP_ZONE = ZoneId.of("Europe/Belgrade");
+    private static final Instant BEGINNING = Instant.EPOCH;
+    private static final Instant FAR_FUTURE = Instant.parse("3000-01-01T00:00:00Z");
 
     private final ShipmentRepository shipmentRepository;
     private final TrackingNumberGenerator trackingNumberGenerator;
@@ -36,5 +46,19 @@ public class ShipmentService {
 
     private String blankToNull(String value) {
         return (value == null || value.isBlank()) ? null : value.trim();
+    }
+
+    @Transactional(readOnly = true)
+    public List<ShipmentSummaryResponse> findSenderShipments(Long senderId, LocalDate from, LocalDate to) {
+        if (from != null && to != null && from.isAfter(to)) {
+            throw new BadRequestException("'from' must not be after 'to'");
+        }
+
+        Instant start = (from != null) ? from.atStartOfDay(APP_ZONE).toInstant() : BEGINNING;
+        Instant end = (to != null) ? to.plusDays(1).atStartOfDay(APP_ZONE).toInstant() : FAR_FUTURE;
+
+        return shipmentRepository.findSenderShipments(senderId, start, end).stream()
+                .map(ShipmentSummaryResponse::from)
+                .toList();
     }
 }
