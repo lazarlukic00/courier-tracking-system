@@ -42,4 +42,12 @@ public class ShipmentController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
         return shipmentService.findSenderShipments(currentUser.userId(), from, to);
     }
+
+    @Operation(summary = "Get details and full history of one of your shipments")
+    @GetMapping("/{id}")
+    @PreAuthorize("hasRole('SENDER')")
+    public ShipmentResponse getSenderShipment(@AuthenticationPrincipal AuthenticatedUser currentUser,
+                                              @PathVariable Long id) {
+        return shipmentService.getSenderShipment(currentUser.userId(), id);
+    }
 }

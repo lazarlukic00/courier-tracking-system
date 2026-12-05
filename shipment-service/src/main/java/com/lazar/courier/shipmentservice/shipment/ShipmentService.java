@@ -1,6 +1,7 @@
 package com.lazar.courier.shipmentservice.shipment;
 
 import com.lazar.courier.shipmentservice.common.BadRequestException;
+import com.lazar.courier.shipmentservice.common.NotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -61,4 +62,16 @@ public class ShipmentService {
                 .map(ShipmentSummaryResponse::from)
                 .toList();
     }
+
+    @Transactional(readOnly = true)
+    public ShipmentResponse getSenderShipment(Long senderId, Long shipmentId) {
+        Shipment shipment = shipmentRepository.findByIdAndSenderId(shipmentId, senderId)
+                .orElseThrow(() -> new NotFoundException("Shipment not found"));
+        return ShipmentResponse.from(shipment);
+    }
+
+
+
+
+
 }
