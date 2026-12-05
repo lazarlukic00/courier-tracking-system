@@ -70,6 +70,16 @@ public class ShipmentService {
         return ShipmentResponse.from(shipment);
     }
 
+    @Transactional
+    public ShipmentResponse cancelSenderShipment(Long senderId, Long shipmentId) {
+        Shipment shipment = shipmentRepository.findByIdAndSenderId(shipmentId, senderId)
+                .orElseThrow(() -> new NotFoundException("Shipment not found"));
+
+        shipment.cancel();
+
+        return ShipmentResponse.from(shipment);
+    }
+
 
 
 

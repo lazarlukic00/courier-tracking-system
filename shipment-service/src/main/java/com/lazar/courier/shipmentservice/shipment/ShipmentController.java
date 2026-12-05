@@ -50,4 +50,12 @@ public class ShipmentController {
                                               @PathVariable Long id) {
         return shipmentService.getSenderShipment(currentUser.userId(), id);
     }
+
+    @Operation(summary = "Cancel one of your shipments before the courier picks it up")
+    @PostMapping("/{id}/cancel")
+    @PreAuthorize("hasRole('SENDER')")
+    public ShipmentResponse cancelSenderShipment(@AuthenticationPrincipal AuthenticatedUser currentUser,
+                                                 @PathVariable Long id) {
+        return shipmentService.cancelSenderShipment(currentUser.userId(), id);
+    }
 }
