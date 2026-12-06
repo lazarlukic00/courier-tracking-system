@@ -81,6 +81,15 @@ public class ShipmentService {
     }
 
 
+    @Transactional(readOnly = true)
+    public TrackingResponse track(String trackingNumber) {
+        String normalized = trackingNumber.trim().toUpperCase();
+        Shipment shipment = shipmentRepository.findByTrackingNumber(normalized)
+                .orElseThrow(() -> new NotFoundException("Shipment not found"));
+        return TrackingResponse.from(shipment);
+    }
+
+
 
 
 
