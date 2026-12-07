@@ -20,3 +20,16 @@ export interface AuthResponse {
 }
 
 export type UserRole = 'SENDER' | 'COURIER' | 'ADMIN';
+
+export interface CurrentUser {
+  id: number;
+  email: string;
+  fullName: string;
+  role: UserRole;
+}
+
+export interface AuthSession {
+  token: string;
+  expiresAt: number;
+  user: CurrentUser;
+}
