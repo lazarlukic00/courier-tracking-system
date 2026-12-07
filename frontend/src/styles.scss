@@ -1,1 +1,30 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --color-primary: #2f4a6d;
+  --color-primary-dark: #1e3450;
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-text: #1f2d40;
+  --color-muted: #5b6778;
+  --color-border: #d9dee5;
+  --color-input-border: #c3cad3;
+  --color-error: #c0392b;
+  --color-error-bg: #fbe6e4;
+
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Space Grotesk', 'Inter', sans-serif;
+  --radius: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+h1, h2, h3 { font-family: var(--font-heading); }
+
+a { color: var(--color-primary); }
+a:hover { color: var(--color-primary-dark); }
