@@ -1,0 +1,48 @@
+.card {
+  max-width: 380px;
+  margin: 64px auto;
+  padding: 32px;
+  border: 1px solid #d9dee5;
+  border-radius: 12px;
+  background: #fff;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 500;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #c3cad3;
+  border-radius: 8px;
+  font: inherit;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #2f4a6d;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.error {
+  color: #c0392b;
+  margin: 0;
+}
