@@ -11,6 +11,25 @@
   </a>
 </div>
 
+<form class="panel filter" [formGroup]="filterForm" (ngSubmit)="applyFilter()">
+  <label>
+    Created from
+    <input type="date" formControlName="from" />
+  </label>
+
+  <label>
+    to
+    <input type="date" formControlName="to" />
+  </label>
+
+  <button type="submit" class="btn-primary small">Apply</button>
+  <button type="button" class="btn-link" (click)="clearFilter()">Clear</button>
+
+  @if (filterError()) {
+    <p class="filter-error" role="alert">{{ filterError() }}</p>
+  }
+</form>
+
 @if (loading()) {
   <div class="panel state">Loading shipments…</div>
 } @else if (errorMessage()) {
@@ -20,8 +39,8 @@
   </div>
 } @else if (shipments().length === 0) {
   <div class="panel state">
-    <p>You haven’t sent any shipments yet.</p>
-    <a routerLink="/shipments/new">Create your first shipment</a>
+    <p>No shipments found.</p>
+    <a routerLink="/shipments/new">Create a new shipment</a>
   </div>
 } @else {
   <div class="panel table-wrap">
