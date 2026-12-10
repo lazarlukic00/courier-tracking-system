@@ -1,0 +1,16 @@
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.created          { background: #eef1f5; color: #3d4a5c; }
+.assigned         { background: #e3edfb; color: #1d4f91; }
+.picked-up        { background: #e6e9fb; color: #3a3f91; }
+.out-for-delivery { background: #fdeedc; color: #8a4b0f; }
+.delivered        { background: #e2f4e6; color: #1e6b34; }
+.returned         { background: #fbe6e4; color: #9b2c22; }
+.cancelled        { background: #f1f1f1; color: #555555; }

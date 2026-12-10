@@ -1,1 +1,56 @@
-<p>shipment-list works!</p>
+<div class="page-header">
+  <div>
+    <h1>My shipments</h1>
+    <p class="subtitle">Everything you have sent, newest first.</p>
+  </div>
+  <a class="btn-primary" routerLink="/shipments/new">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M12 5v14" /><path d="M5 12h14" />
+    </svg>
+    New shipment
+  </a>
+</div>
+
+@if (loading()) {
+  <div class="panel state">Loading shipments…</div>
+} @else if (errorMessage()) {
+  <div class="panel state error" role="alert">
+    {{ errorMessage() }}
+    <button type="button" class="btn-link" (click)="load()">Try again</button>
+  </div>
+} @else if (shipments().length === 0) {
+  <div class="panel state">
+    <p>You haven’t sent any shipments yet.</p>
+    <a routerLink="/shipments/new">Create your first shipment</a>
+  </div>
+} @else {
+  <div class="panel table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tracking number</th>
+          <th>Recipient</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th><span class="visually-hidden">Open</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (s of shipments(); track s.id) {
+          <tr>
+            <td class="tracking"><a [routerLink]="['/shipments', s.id]">{{ s.trackingNumber }}</a></td>
+            <td>{{ s.recipientName }}</td>
+            <td><app-status-badge [status]="s.status" /></td>
+            <td class="muted">{{ s.createdAt | date: 'd MMM y, HH:mm' }}</td>
+            <td>
+              <a class="chevron" [routerLink]="['/shipments', s.id]" [attr.aria-label]="'Open ' + s.trackingNumber">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+              </a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="count">{{ shipments().length }} shipments</p>
+}
