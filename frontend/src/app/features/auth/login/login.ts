@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ApiError } from '../../../core/models/api-error.models';
 
@@ -13,6 +13,7 @@ import { ApiError } from '../../../core/models/api-error.models';
 })
 export class Login {
   private readonly fb = inject(FormBuilder);
+  private readonly router = inject(Router);
   protected readonly auth = inject(AuthService);
 
   protected readonly loading = signal(false);
@@ -32,7 +33,7 @@ export class Login {
     this.errorMessage.set(null);
 
     this.auth.login(this.form.getRawValue()).subscribe({
-      next: () => this.loading.set(false),
+      next: () => this.router.navigate(['/shipments']),
       error: (err: HttpErrorResponse) => {
         const apiError = err.error as ApiError | null;
         this.errorMessage.set(apiError?.message ?? 'Something went wrong. Please try again.');
