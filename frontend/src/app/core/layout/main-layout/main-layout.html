@@ -1,0 +1,27 @@
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/shipments">
+      <span class="logo">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 8l-9-5-9 5 9 5 9-5z" /><path d="M3 8v8l9 5 9-5V8" /><path d="M12 13v8" />
+        </svg>
+      </span>
+      ParcelPath
+    </a>
+
+    <nav class="nav">
+      <a routerLink="/shipments" routerLinkActive="active">My shipments</a>
+      <a routerLink="/track" routerLinkActive="active">Track a shipment</a>
+
+      @if (auth.currentUser(); as user) {
+        <span class="user">{{ user.fullName }} · {{ roleLabel() }}</span>
+      }
+
+      <button type="button" class="btn-outline" (click)="logout()">Log out</button>
+    </nav>
+  </div>
+</header>
+
+<main class="content">
+  <router-outlet />
+</main>
